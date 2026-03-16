@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>FB Tool • Le Khanh Huy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#05070c;--s:#0e1420;--s2:#111827;--s3:#1a2235;--b:rgba(255,255,255,0.07);--p:#3b82f6;--ph:#2563eb;--txt:#e2eaf4;--mu:#6b7a9a;--red:#ef4444;--green:#22c55e;--yellow:#f59e0b;--r:12px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--s);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:200}
+.nav-l{display:flex;align-items:center;gap:10px}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-link{padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mu);transition:.2s}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-link.active{color:#fff}
+.nav-sep{width:1px;height:20px;background:var(--b)}
+.btn-nav{padding:7px 14px;border-radius:8px;border:1px solid var(--b);background:transparent;color:var(--mu);cursor:pointer;font:600 13px 'Inter',sans-serif;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-nav:hover{background:rgba(255,255,255,.06);color:#fff}
+.badge-user{display:flex;align-items:center;gap:8px;padding:5px 10px;background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:8px;font-size:13px}
+.tier{font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;background:rgba(59,130,246,.2);color:#60a5fa}
+/* LAYOUT */
+.wrap{max-width:1380px;margin:0 auto;padding:24px 18px}
+/* SECTION HEADER */
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sec-head h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+/* ACCOUNTS SECTION */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:28px}
+.acc-card{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;transition:.2s}
+.acc-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-2px)}
+.acc-card .del-btn{position:absolute;top:8px;right:8px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);color:#f87171;border-radius:6px;padding:3px 7px;font-size:11px;cursor:pointer;transition:.2s}
+.acc-card .del-btn:hover{background:var(--red);color:#fff}
+.acc-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--b)}
+.acc-name{font-size:13px;font-weight:700;text-align:center}
+.acc-uid{font-size:11px;color:var(--mu);font-family:monospace}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.dot.live{background:var(--green);box-shadow:0 0 6px var(--green)}
+.dot.dead{background:var(--red)}
+.add-acc-card{background:rgba(59,130,246,.06);border:2px dashed rgba(59,130,246,.25);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;cursor:pointer;transition:.2s;min-height:140px;color:var(--mu);font-size:13px;font-weight:600}
+.add-acc-card:hover{background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.4)}
+/* MAIN GRID */
+.main-grid{display:grid;grid-template-columns:400px 1fr;gap:22px}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}}
+/* PANEL */
+.panel{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:20px}
+.panel-hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--b)}
+.panel-hd h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+/* FORMS */
+.fg{margin-bottom:14px}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--b);color:var(--txt);padding:9px 13px;border-radius:8px;font:14px 'Inter',sans-serif;transition:.2s}
+.inp:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+select.inp{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%236b7a9a'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea.inp{resize:vertical;min-height:90px}
+.inp-row{display:flex;gap:8px}
+.inp-row .inp{flex:1}
+/* TABS */
+.tabs{display:flex;background:rgba(0,0,0,.3);padding:5px;border-radius:10px;border:1px solid var(--b);margin-bottom:15px}
+.tab{flex:1;text-align:center;padding:8px;font:600 13px 'Inter',sans-serif;color:var(--mu);cursor:pointer;border-radius:7px;transition:.2s}
+.tab:hover{color:#fff}
+.tab.on{background:var(--s2);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tc{display:none}
+.tc.on{display:block}
+/* FILE MANAGER */
+.fm{background:rgba(0,0,0,.25);border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.fm-bar{display:flex;gap:7px;padding:9px;border-bottom:1px solid var(--b);align-items:center}
+.fm-bar .inp{padding:6px 10px;font-size:13px}
+.fm-list{max-height:210px;overflow-y:auto}
+.fm-list::-webkit-scrollbar{width:4px}
+.fm-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+.fi{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer;transition:.15s}
+.fi:hover{background:rgba(255,255,255,.04)}
+.fi.sel{background:rgba(59,130,246,.12);border-left:3px solid var(--p)}
+.fi-name{font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;color:var(--txt)}
+.fm-pg{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-top:1px solid var(--b);font-size:12px;color:var(--mu)}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:8px;font:600 14px 'Inter',sans-serif;cursor:pointer;border:none;transition:.2s;color:#fff}
+.btn-p{background:linear-gradient(135deg,var(--p),#60a5fa);box-shadow:0 4px 14px rgba(59,130,246,.25)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.35)}
+.btn-g{background:rgba(255,255,255,.06);border:1px solid var(--b);color:var(--mu)}
+.btn-g:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-d{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);color:#f87171}
+.btn-d:hover{background:var(--red);color:#fff}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-full{width:100%}
+/* TASK MONITOR */
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tc-card{background:var(--s2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;position:relative;transition:.2s}
+.tc-hd{padding:14px 14px 10px;display:flex;align-items:center;gap:12px}
+.tc-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(59,130,246,.3);flex-shrink:0}
+.tc-info h3{font-size:14px;font-weight:700;margin-bottom:2px}
+.tc-info p{font-size:11px;color:var(--mu);font-family:monospace}
+.tc-mode{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(59,130,246,.2);color:#60a5fa;text-transform:uppercase;letter-spacing:.5px}
+.tc-bar{height:2px;background:linear-gradient(90deg,var(--p),#60a5fa)}
+.tc-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,0,0,.3);margin:0 14px 10px;border-radius:8px;overflow:hidden}
+.tc-stat{background:var(--s3);padding:8px 10px;text-align:center}
+.tc-stat .val{font-size:16px;font-weight:800;color:var(--green)}
+.tc-stat .key{font-size:10px;color:var(--mu);margin-top:2px}
+.tc-err{margin:0 14px 10px;font-size:11px;color:#f87171;background:rgba(239,68,68,.1);padding:5px 8px;border-radius:6px;font-family:monospace}
+.tc-foot{padding:0 14px 14px}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;visibility:hidden;transition:.2s}
+.mo.on{opacity:1;visibility:visible}
+.mo-box{background:var(--s);width:100%;max-width:480px;border-radius:14px;border:1px solid var(--b);padding:24px;transform:translateY(12px);transition:.25s}
+.mo.on .mo-box{transform:translateY(0)}
+.mo-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mo-hd h2{font-size:17px;font-weight:800}
+.mo-close{background:none;border:none;color:var(--mu);font-size:20px;cursor:pointer;line-height:1;padding:4px}
+.mo-close:hover{color:#fff}
+/* TOAST */
+#toast{position:fixed;bottom:22px;right:22px;background:var(--s);border-left:4px solid var(--p);padding:13px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateX(140%);transition:transform .35s cubic-bezier(.175,.885,.32,1.275);z-index:9999;font-weight:600;font-size:13px;max-width:300px}
+#toast.on{transform:translateX(0)}
+#toast.err{border-color:var(--red)}
+/* LOADING */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.anim{animation:fi .3s ease}
+.empty-state{text-align:center;padding:50px 20px;color:var(--mu)}
+.empty-state .ico{font-size:44px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-l">
+    <a href="/dashboard" class="btn-nav">← Dashboard</a>
+    <div class="nav-sep"></div>
+    <a href="/user" class="nav-link">🎙️ Tokens</a>
+    <div class="nav-sep"></div>
+    <span class="nav-link active">📘 FB Tool</span>
+  </div>
+  <div class="nav-r">
+    <div class="badge-user"><span>👤</span><span id="uname">---</span><span class="tier" id="utier">FREE</span></div>
+    <button class="btn-nav" id="btnLogout">⏻ Logout</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ACCOUNTS SECTION -->
+  <div class="sec-head">
+    <h2>🏦 Tài Khoản Facebook <span id="accCount" style="font-size:12px;color:var(--mu);font-weight:500">(0 tài khoản)</span></h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-g btn-sm" onclick="loadAccounts(); loadBatches()">🔄 Làm mới</button>
+    </div>
+  </div>
+  <div class="acc-grid" id="accGrid">
+    <div class="add-acc-card" onclick="openModal('addFbMo')">
+      <div style="font-size:28px">＋</div>
+      <div>Thêm Cookie FB Đơn Lẻ</div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:24px">
+    <h2>📁 Tệp Cookie Số Lượng Lớn <span style="font-size:12px;color:var(--mu);font-weight:500">(Lịch sử tự xoá sau 7 ngày)</span></h2>
+    <div style="display:flex;gap:8px">
+        <button class="btn btn-p btn-sm" onclick="document.getElementById('batchUp').click()">📤 Upload File TXT</button>
+        <input type="file" id="batchUp" style="display:none" accept=".txt" onchange="uploadBatch(this)"/>
+    </div>
+  </div>
+  <div class="fm-list" id="batchList" style="margin-top:12px; max-height: 180px; overflow-y: auto; border: 1px solid var(--b); border-radius: 8px">
+    <div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có tệp cookie nào (Hỗ trợ upload file txt, mỗi dòng 1 cookie)</div></div>
+  </div>
+
+  <div style="height:1px;background:var(--b);margin:26px 0 26px"></div>
+
+  <!-- MAIN: BUILDER + MONITOR -->
+  <div class="main-grid">
+
+    <!-- LEFT: TASK BUILDER -->
+    <div class="panel">
+      <div class="panel-hd">
+        <h2>⚔️ Tạo Task</h2>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">Chọn Cookie (Tài Khoản Gửi)</label>
+        <div class="inp-row">
+          <select id="cookieSel" class="inp"><option value="">-- Chọn tài khoản --</option></select>
+          <button class="btn btn-g btn-sm" onclick="openModal('addFbMo')" title="Thêm cookie mới">＋</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">ID Box (ID người nhận / Group)</label>
+        <input type="text" id="idBox" class="inp" placeholder="Ví dụ: 100012345678 hoặc ID group"/>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">Delay giữa mỗi tin (giây)</label>
+        <input type="number" id="delay" class="inp" value="3" min="1" max="300"/>
+      </div>
+
+      <label class="lbl" style="margin-bottom:8px">Chế Độ Gửi</label>
+      <div class="tabs">
+        <div class="tab on" data-tab="text" onclick="switchTab('text')">📝 Text</div>
+        <div class="tab" data-tab="file" onclick="switchTab('file')">📄 File</div>
+        <div class="tab" data-tab="codelag" onclick="switchTab('codelag')">💣 Codelag</div>
+      </div>
+
+      <!-- TAB TEXT -->
+      <div class="tc on" id="tc-text">
+        <div class="fg">
+          <label class="lbl">Nội dung tin nhắn <span id="charCount" style="color:var(--yellow)"></span></label>
+          <textarea id="textContent" class="inp" placeholder="Nhập nội dung spam..." oninput="updateCharCount()"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB FILE -->
+      <div class="tc" id="tc-file">
+        <div class="fm">
+          <div class="fm-bar">
+            <input type="text" id="fileSearch" class="inp" placeholder="🔍 Tìm file..." oninput="filterFiles()"/>
+            <button class="btn btn-p btn-sm" onclick="document.getElementById('fileUp').click()">📤 Upload</button>
+            <input type="file" id="fileUp" style="display:none" accept=".txt" onchange="uploadFile(this)"/>
+          </div>
+          <div class="fm-list" id="fileList">
+            <div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có file</div></div>
+          </div>
+          <div class="fm-pg">
+            <span id="fileInfo">0 files</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-g btn-sm" id="pgPrev" onclick="changePage(-1)">‹</button>
+              <span id="pgLabel" style="padding:4px 8px;font-size:12px">1/1</span>
+              <button class="btn btn-g btn-sm" id="pgNext" onclick="changePage(1)">›</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:var(--yellow)">Đã chọn: <span id="selFileName" style="font-weight:600">Chưa chọn file</span></div>
+        <input type="hidden" id="selFileId"/>
+      </div>
+
+      <!-- TAB CODELAG -->
+      <div class="tc" id="tc-codelag">
+        <div class="fg" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);padding:14px;border-radius:8px">
+          <div style="font-size:22px;margin-bottom:8px">💣</div>
+          <div style="font-weight:700;margin-bottom:6px;color:#f87171">Code Lag Mode</div>
+          <div style="font-size:12px;color:var(--mu);line-height:1.6">Gửi chuỗi ký tự đặc biệt siêu dài khiến app Messenger của người nhận <strong style="color:#f87171">bị lag/crash</strong> ngay lập tức. Hiệu quả 100% trên phiên bản Messenger cũ.</div>
+        </div>
+        <div class="fg" style="margin-top:12px">
+          <label class="lbl">Custom Codelag (để trống = dùng mặc định)</label>
+          <textarea id="codelagContent" class="inp" style="min-height:70px;font-size:12px;font-family:monospace" placeholder="Nhập codelag custom hoặc để trống dùng bộ lag mặc định..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn btn-p btn-full" style="margin-top:18px;height:46px;font-size:15px" onclick="startTask()" id="startBtn">
+        🚀 BẮT ĐẦU TREO
+      </button>
+    </div>
+
+    <!-- RIGHT: MONITOR -->
+    <div class="panel">
+      <div class="panel-hd">
+        <h2>📡 Task Monitor <span id="taskCount" style="font-size:12px;color:var(--mu);font-weight:500">(0 task)</span></h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--mu)" id="lastUpdate"></span>
+          <button class="btn btn-g btn-sm" onclick="loadTasks()">🔄</button>
+        </div>
+      </div>
+      <div class="task-grid" id="taskGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="ico">💤</div>
+          <div>Không có task nào đang chạy</div>
+          <div style="font-size:12px;margin-top:6px">Tạo task ở cột bên trái để bắt đầu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD FB -->
+<div class="mo" id="addFbMo" onclick="if(event.target===this)closeModal('addFbMo')">
+  <div class="mo-box">
+    <div class="mo-hd">
+      <h2>📘 Nạp Cookie Facebook</h2>
+      <button class="mo-close" onclick="closeModal('addFbMo')">✕</button>
+    </div>
+    <div class="fg">
+      <label class="lbl">Cookie Facebook (c_user, xs, datr...)</label>
+      <textarea id="cookieInput" class="inp" style="height:130px;font-size:12px;font-family:monospace" placeholder="sb=...; datr=...; c_user=12345; xs=abc:def:123; ..."></textarea>
+    </div>
+    <div style="font-size:11px;color:var(--mu);margin-bottom:16px;line-height:1.6">⚠️ Hệ thống sẽ <strong style="color:var(--txt)">tự động kiểm tra live/die</strong> trước khi lưu. Chú ý: Cookie là dữ liệu nhạy cảm, đảm bảo dùng trên hệ thống riêng tư.</div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-g" onclick="closeModal('addFbMo')">Hủy</button>
+      <button class="btn btn-p" id="saveCkBtn" onclick="submitAddFb()">💾 Kiểm tra & Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">✓ Thành công</div>
+
+<script>
+// ──── STATE ─────────────────────────────────
+let mode = 'text';
+let files = [];
+let accs = [];
+let batches = [];
+let pg = 1;
+const PG_SIZE = 15;
+
+// ──── UTILITY ───────────────────────────────
+function toast(msg, err=false){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = err ? 'on err' : 'on';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.className = '', 3500);
+}
+
+function api(url, method='GET', body=null){
+  const tok = localStorage.getItem('session_token');
+  if(!tok){ location.href='/'; return Promise.reject('No session'); }
+  const h = {'X-Session-Token': tok};
+  if(body && !(body instanceof FormData)){
+    h['Content-Type']='application/json';
+    body = JSON.stringify(body);
+  }
+  return fetch(url,{method,headers:h,body}).then(r=>{
+    if(r.status===401){ localStorage.removeItem('session_token'); location.href='/'; throw new Error('Unauthorized'); }
+    return r;
+  });
+}
+
+function fmtTime(s){
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  return [h&&h+'h',m&&m+'m',sec+'s'].filter(Boolean).join(' ');
+}
+
+// ──── NAV / AUTH ─────────────────────────────
+async function initUser(){
+  try{
+    const r = await api('/auth/me');
+    if(r.ok){
+      const u = await r.json();
+      document.getElementById('uname').textContent = u.username || 'User';
+      const t = document.getElementById('utier');
+      t.textContent = (u.tier||'FREE').toUpperCase();
+      const colors = {free:'rgba(107,118,154,.2)',basic:'rgba(59,130,246,.2)',pro:'rgba(168,85,247,.2)',admin:'rgba(251,191,36,.2)'};
+      const tcolors = {free:'#6b7a9a',basic:'#60a5fa',pro:'#c084fc',admin:'#fbbf24'};
+      const k = (u.tier||'free').toLowerCase();
+      t.style.background = colors[k]||colors.free;
+      t.style.color = tcolors[k]||tcolors.free;
+    }
+  }catch(e){}
+}
+document.getElementById('btnLogout').onclick = ()=>{ localStorage.removeItem('session_token'); location.href='/'; };
+
+// ──── MODAL ──────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add('on'); }
+function closeModal(id){
+  document.getElementById(id).classList.remove('on');
+  if(id==='addFbMo') document.getElementById('cookieInput').value='';
+}
+
+// ──── ACCOUNTS ───────────────────────────────
+async function loadAccounts(){
+  try{
+    const r = await api('/user/fb/accounts');
+    if(!r.ok) return;
+    accs = await r.json();
+    renderAccounts();
+    renderCookieSelect();
+  }catch(e){}
+}
+
+function renderAccounts(){
+  const grid = document.getElementById('accGrid');
+  document.getElementById('accCount').textContent = `(${accs.length} tài khoản)`;
+  let html = `<div class="add-acc-card" onclick="openModal('addFbMo')"><div style="font-size:28px">＋</div><div>Thêm Cookie FB</div></div>`;
+  accs.forEach(a=>{
+    const avt = a.avatar_url||`https://graph.facebook.com/${a.uid}/picture?width=200&height=200`;
+    html += `<div class="acc-card anim">
+      <button class="del-btn" onclick="delAcc(${a.id},event)">✕</button>
+      <img src="${avt}" class="acc-avatar" onerror="this.src='https://ui-avatars.com/api/?name=FB&background=3b82f6&color=fff&size=128'"/>
+      <div class="acc-name">${a.name||'FB User'}</div>
+      <div class="acc-uid">${a.uid}</div>
+      <div style="font-size:11px"><span class="dot ${a.status==='live'?'live':'dead'}"></span>${a.status==='live'?'Live':'Dead'}</div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function renderCookieSelect(){
+  const sel = document.getElementById('cookieSel');
+  sel.innerHTML = '<option value="">-- Chọn Khối lượng Tài khoản --</option>';
+
+  if(batches && batches.length > 0) {
+      const gBatches = document.createElement('optgroup');
+      gBatches.label = "📁 TỆP COOKIES (Spam xoay vòng ngẫu nhiên)";
+      batches.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = `BATCH_${b.id}`;
+          opt.textContent = `[TỆP VỪA UPLOAD] ${b.original_name} (${b.live_count} Live)`;
+          gBatches.appendChild(opt);
+      });
+      sel.appendChild(gBatches);
+  }
+
+  if(accs && accs.length > 0) {
+      const gAccs = document.createElement('optgroup');
+      gAccs.label = "👤 TÀI KHOẢN ĐƠN LẺ";
+      accs.forEach(a=>{
+        const opt = document.createElement('option');
+        opt.value = a.cookie;
+        opt.textContent = `${a.name||'FB User'} • Lẻ tẻ ${a.uid} ${a.status==='live'?'🟢':'🔴'}`;
+        gAccs.appendChild(opt);
+      });
+      sel.appendChild(gAccs);
+  }
+}
+
+// ──── BATCHES (TỆP COOKIE) ────────────────────────
+async function loadBatches(){
+  try{
+    const r = await api('/user/fb/cookies/batches');
+    if(r.ok){
+      batches = await r.json();
+      renderBatches();
+      renderCookieSelect();
+    }
+  }catch(e){}
+}
+
+function renderBatches(){
+  const el = document.getElementById('batchList');
+  if(!batches.length){
+    el.innerHTML = `<div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có tệp cookie nào (Mỗi dòng 1 cookie)</div></div>`;
+    return;
+  }
+  let h = '';
+  batches.forEach(b=>{
+    const d = new Date(b.created_at).toLocaleString();
+    h += `<div class="f-item">
+      <div class="f-name">📁 ${b.original_name} <br/><span style="font-size:11px;color:var(--green);font-weight:600">${b.live_count} Live</span> / <span style="font-size:11px;color:var(--red)">${b.die_count} Die</span> <span style="color:var(--mu)">| ${d}</span></div>
+      <button class="del-btn inline" onclick="delBatch(${b.id}, this)">✕</button>
+    </div>`;
+  });
+  el.innerHTML = h;
+}
+
+async function uploadBatch(inp){
+  const file = inp.files[0];
+  if(!file) return;
+  toast('Đang đọc file và check Live/Die toàn diện cho Batch, vui lòng đợi vài giây...', false);
+  try{
+    const fd = new FormData(); fd.append('file', file);
+    const r = await api('/user/fb/cookies/upload_batch', 'POST', fd);
+    const d = await r.json();
+    if(r.ok){
+      toast(`✅ ${d.message}`);
+      loadBatches();
+    }else{
+      toast(d.detail||'Lỗi upload batch', true);
+    }
+  }catch(e){ toast('Lỗi mạng', true); }
+  inp.value = '';
+}
+
+async function delBatch(id, btn){
+  if(!confirm('Bạn muốn xoá Lịch sử Tệp Cookie này?')) return;
+  const old = btn.innerHTML;
+  btn.innerHTML = '...'; btn.disabled=true;
+  try{
+    const r = await api(`/user/fb/cookies/batches/${id}`, 'DELETE');
+    const d = await r.json();
+    if(r.ok){
+      toast('✅ Đã xoá Tệp Cookie');
+      loadBatches();
+    }else toast(d.detail||'Lỗi', true);
+  }catch(e){ toast('Lỗi mạng', true); btn.innerHTML = old; btn.disabled=false; }
+}
+
+async function submitAddFb(){
+  const ck = document.getElementById('cookieInput').value.trim();
+  if(!ck) return toast('Nhập cookie vào đã!', true);
+  const btn = document.getElementById('saveCkBtn');
+  btn.innerHTML = '<span class="spinner"></span> Đang kiểm tra...';
+  btn.disabled = true;
+  try{
+    const fd = new FormData(); fd.append('cookie', ck);
+    const r = await api('/user/fb/add','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('✅ Nạp cookie thành công!'); closeModal('addFbMo'); loadAccounts(); }
+    else toast(d.detail||'Lỗi', true);
+  }catch(e){ toast('Lỗi kết nối', true); }
+  finally{ btn.innerHTML='💾 Kiểm tra & Lưu'; btn.disabled=false; }
+}
+
+async function delAcc(id, e){
+  e.stopPropagation();
+  if(!confirm('Xoá tài khoản này?')) return;
+  try{
+    const r = await api(`/user/fb/accounts/${id}`,'DELETE');
+    if(r.ok){ toast('Đã xoá tài khoản'); loadAccounts(); }
+  }catch(e){}
+}
+
+// ──── TABS ───────────────────────────────────
+function switchTab(t){
+  mode = t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  document.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on', c.id===`tc-${t}`));
+  if(t==='file') loadFiles();
+}
+
+// ──── CHAR COUNT ─────────────────────────────
+function updateCharCount(){
+  const n = document.getElementById('textContent').value.length;
+  const el = document.getElementById('charCount');
+  el.textContent = `${n}/500`;
+  el.style.color = n>500 ? 'var(--red)' : n>400 ? 'var(--yellow)' : 'var(--mu)';
+}
+
+// ──── FILES ──────────────────────────────────
+async function loadFiles(){
+  try{
+    const r = await api('/user/fb/files');
+    if(!r.ok) return;
+    files = await r.json();
+    pg = 1;
+    renderFiles();
+  }catch(e){}
+}
+
+function filterFiles(){
+  const q = document.getElementById('fileSearch').value.toLowerCase();
+  const filtered = files.filter(f=>f.original_name.toLowerCase().includes(q));
+  pg = 1;
+  renderFiles(filtered);
+}
+
+function renderFiles(list){
+  if(!list) list = files;
+  const q = document.getElementById('fileSearch').value.toLowerCase();
+  if(q) list = files.filter(f=>f.original_name.toLowerCase().includes(q));
+
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total/PG_SIZE));
+  if(pg>pages) pg=pages;
+  const slice = list.slice((pg-1)*PG_SIZE, pg*PG_SIZE);
+
+  document.getElementById('fileInfo').textContent = `${total}/50 file`;
+  document.getElementById('pgLabel').textContent = `${pg}/${pages}`;
+  document.getElementById('pgPrev').disabled = pg<=1;
+  document.getElementById('pgNext').disabled = pg>=pages;
+
+  const selId = parseInt(document.getElementById('selFileId').value)||0;
+  const box = document.getElementById('fileList');
+  if(!slice.length){
+    box.innerHTML = `<div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có file nào</div></div>`;
+    return;
+  }
+  box.innerHTML = slice.map(f=>`
+    <div class="fi ${f.id===selId?'sel':''}" onclick="selFile(${f.id},'${f.original_name.replace(/'/g,'&apos;')}')">
+      <div class="fi-name">📄 ${f.original_name}</div>
+      <button class="btn btn-d btn-sm" style="padding:3px 8px;font-size:11px" onclick="delFile(${f.id},event)">✕</button>
+    </div>
+  `).join('');
+}
+
+function changePage(d){
+  pg += d;
+  renderFiles();
+}
+
+function selFile(id, name){
+  document.getElementById('selFileId').value = id;
+  document.getElementById('selFileName').textContent = name;
+  renderFiles();
+}
+
+async function uploadFile(el){
+  const file = el.files[0];
+  if(!file) return;
+  if(!file.name.endsWith('.txt')) return toast('Chỉ chấp nhận file .txt', true);
+  if(file.size > 2*1024*1024) return toast('File tối đa 2MB', true);
+  toast('Đang tải lên...');
+  const fd = new FormData(); fd.append('file', file);
+  try{
+    const r = await api('/user/fb/files/upload','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('📤 Upload thành công!'); el.value=''; loadFiles(); }
+    else toast(d.detail||'Lỗi upload', true);
+  }catch(e){ toast('Lỗi kết nối', true); }
+}
+
+async function delFile(id, e){
+  e.stopPropagation();
+  if(!confirm('Xoá file này?')) return;
+  try{
+    const r = await api(`/user/fb/files/${id}`,'DELETE');
+    if(r.ok){
+      toast('Đã xoá file');
+      if(document.getElementById('selFileId').value==id){
+        document.getElementById('selFileId').value='';
+        document.getElementById('selFileName').textContent='Chưa chọn file';
+      }
+      loadFiles();
+    }
+  }catch(e){}
+}
+
+// ──── TASKS ──────────────────────────────────
+async function startTask(){
+  const cookie = document.getElementById('cookieSel').value;
+  const idbox = document.getElementById('idBox').value.trim();
+  const delay = parseInt(document.getElementById('delay').value)||3;
+
+  if(!cookie) return toast('Chọn tài khoản FB trước!', true);
+  if(!idbox) return toast('Nhập ID Box đích đi!', true);
+
+  const fd = new FormData();
+  fd.append('cookie', cookie);
+  fd.append('idbox', idbox);
+  fd.append('delay', delay);
+  fd.append('mode', mode);
+
+  if(mode==='text'){
+    const txt = document.getElementById('textContent').value.trim();
+    if(!txt) return toast('Nhập nội dung cần gửi!', true);
+    if(txt.length>500) return toast('Nội dung tối đa 500 ký tự!', true);
+    fd.append('content', txt);
+  } else if(mode==='file'){
+    const fid = document.getElementById('selFileId').value;
+    if(!fid) return toast('Chọn file trước đã!', true);
+    fd.append('file_id', fid);
+  } else if(mode==='codelag'){
+    const cl = document.getElementById('codelagContent').value.trim();
+    if(cl) fd.append('content', cl);
+  }
+
+  const btn = document.getElementById('startBtn');
+  btn.innerHTML='<span class="spinner"></span> Đang kích hoạt...';
+  btn.disabled=true;
+
+  try{
+    const r = await api('/user/fb/start','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('🚀 Task đã bắt đầu!'); loadTasks(); }
+    else toast(d.detail||'Lỗi', true);
+  }catch(e){ toast('Lỗi kết nối Server', true); }
+  finally{ btn.innerHTML='🚀 BẮT ĐẦU TREO'; btn.disabled=false; }
+}
+
+async function stopTask(idbox, m){
+  if(!confirm(`Dừng task [${m}] → ${idbox}?`)) return;
+  const fd = new FormData(); fd.append('idbox',idbox); fd.append('mode',m);
+  try{
+    const r = await api('/user/fb/stop','POST',fd);
+    if(r.ok){ toast('⏹ Đã dừng task'); loadTasks(); }
+    else { const d=await r.json(); toast(d.detail||'Lỗi', true); }
+  }catch(e){}
+}
+
+async function loadTasks(){
+  try{
+    const r = await api('/user/fb/tasks');
+    if(!r.ok) return;
+    const tasks = await r.json();
+    const grid = document.getElementById('taskGrid');
+    document.getElementById('taskCount').textContent = `(${tasks.length} task)`;
+    document.getElementById('lastUpdate').textContent = 'Cập nhật: '+new Date().toLocaleTimeString('vi-VN');
+
+    if(!tasks.length){
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="ico">💤</div><div>Không có task nào đang chạy</div><div style="font-size:12px;margin-top:6px">Tạo task ở cột bên trái</div></div>`;
+      return;
+    }
+
+    const modeColors = {text:'rgba(59,130,246,.2)',file:'rgba(168,85,247,.2)',codelag:'rgba(239,68,68,.2)'};
+    const modeTC = {text:'#60a5fa',file:'#c084fc',codelag:'#f87171'};
+
+    grid.innerHTML = tasks.map(t=>`
+      <div class="tc-card anim">
+        <div class="tc-bar"></div>
+        <div class="tc-mode" style="background:${modeColors[t.mode]||modeColors.text};color:${modeTC[t.mode]||modeTC.text}">${t.mode}</div>
+        <div class="tc-hd">
+          <img class="tc-avatar" src="${t.avatar_url||''}" onerror="this.src='https://ui-avatars.com/api/?name=FB&background=3b82f6&color=fff&size=128'"/>
+          <div class="tc-info">
+            <h3>Box: ${t.idbox}</h3>
+            <p>UID: ${t.fb_uid||'...'}</p>
+          </div>
+        </div>
+        <div class="tc-stats">
+          <div class="tc-stat"><div class="val">${t.messages_sent}</div><div class="key">Tin đã gửi</div></div>
+          <div class="tc-stat"><div class="val">${fmtTime(t.uptime)}</div><div class="key">Thời gian</div></div>
+        </div>
+        ${t.last_error?`<div class="tc-err">⚠️ ${t.last_error}</div>`:''}
+        <div class="tc-foot">
+          <button class="btn btn-d btn-full" onclick="stopTask('${t.idbox}','${t.mode}')">🛑 Dừng Task</button>
+        </div>
+      </div>
+    `).join('');
+  }catch(e){}
+}
+
+initUser();
+loadAccounts();
+loadBatches();
+loadTasks();
+setInterval(loadTasks, 4000);
+</script>
+</body>
+</html>
